@@ -47,6 +47,24 @@ local SCALARS = {
   { label = "AP received idx", address = RECEIVED_INDEX_ADDRESS, size = 2 },
 }
 
+local RAW_RANGES = {
+  { first = 0x0C7C00, last = 0x0C7EFF },
+  { first = 0x0CC800, last = 0x0CCB67 },
+}
+
+local function covered_addresses()
+  local covered = {}
+  for _, entry in ipairs(FLAG_ARRAYS) do
+    for address = entry.base, entry.base + entry.size - 1 do covered[address] = true end
+  end
+  for _, scalar in ipairs(SCALARS) do
+    for address = scalar.address, scalar.address + scalar.size - 1 do covered[address] = true end
+  end
+  return covered
+end
+
+local ALREADY_DECODED = covered_addresses()
+
 local NOISY_AFTER = 40
 
 local function read_file(path)
@@ -162,6 +180,16 @@ local function report_record_changes(label, base, slots, old, new)
   end
 end
 
+local function report_raw_changes(range, old, new)
+  for offset = 1, #new do
+    local address = range.first + offset - 1
+    if old[offset] ~= new[offset] and not ALREADY_DECODED[address]
+        and not is_muted(string.format("raw 0x%06X", address)) then
+      log(string.format("RAW 0x%06X: %02X -> %02X", address, old[offset], new[offset]))
+    end
+  end
+end
+
 local function read_scalar(scalar)
   if scalar.size == 2 then return memory.read_u16_le(scalar.address, DOMAIN) end
   return memory.read_u8(scalar.address, DOMAIN)
@@ -187,6 +215,8 @@ local function take_snapshot()
   local snapshot = { flags = {}, scalars = {} }
   for i, entry in ipairs(FLAG_ARRAYS) do snapshot.flags[i] = read(entry.base, entry.size) end
   for i, scalar in ipairs(SCALARS) do snapshot.scalars[i] = read_scalar(scalar) end
+  snapshot.raw = {}
+  for i, range in ipairs(RAW_RANGES) do snapshot.raw[i] = read(range.first, range.last - range.first + 1) end
   snapshot.inventory = read(INVENTORY_ADDRESS, INVENTORY_SLOTS * RECORD_SIZE)
   snapshot.lighter = read(LIGHTER_SLOT_ADDRESS, RECORD_SIZE)
   snapshot.box = read(ITEM_BOX_ADDRESS, ITEM_BOX_SLOTS * RECORD_SIZE)
@@ -214,6 +244,9 @@ local function compare(current)
       log(string.format("%s: 0x%X -> 0x%X", scalar.label, previous.scalars[i], current.scalars[i]))
       room_changed = room_changed or scalar.label == "loaded room"
     end
+  end
+  for i, range in ipairs(RAW_RANGES) do
+    report_raw_changes(range, previous.raw[i], current.raw[i])
   end
   report_record_changes("INV", INVENTORY_ADDRESS, INVENTORY_SLOTS, previous.inventory, current.inventory)
   report_record_changes("LIGHTER", LIGHTER_SLOT_ADDRESS, 1, previous.lighter, current.lighter)
