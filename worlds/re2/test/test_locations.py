@@ -2,6 +2,7 @@ from BaseClasses import LocationProgressType
 
 from . import RE2TestBase
 from ..locations import EASTER_EGG_LOCATIONS, POINT_OF_NO_RETURN_REGIONS
+from ..items import VANILLA_ITEMS, ITEM_NAME_TO_ID, item_id
 
 
 class TestLocationSetup(RE2TestBase):
@@ -18,4 +19,7 @@ class TestLocationSetup(RE2TestBase):
                 self.assertEqual(location.progress_type, LocationProgressType.EXCLUDED)
 
     def test_one_club_key_in_pool(self):
-        self.assertEqual(len(self.get_items_by_name("Club Key x3")), 1)
+        self.assertEqual(len(self.get_items_by_name("Club Key")), 1)
+
+    def test_item_names_are_unique_per_id(self):
+        self.assertEqual(len(ITEM_NAME_TO_ID), len({item_id(*item) for item in VANILLA_ITEMS}))

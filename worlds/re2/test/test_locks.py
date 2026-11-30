@@ -13,11 +13,11 @@ MEDALS = ("Eagle Medal", "Wolf Medal")
 class TestKeyDoors(RE2TestBase):
     def test_spade_key(self):
         self.assertAccessDependency(self.locations_in("File Storage", "RPD 2F", "Rooftop", "Storage Room"),
-                                    [["Spade Key x2"]])
+                                    [["Spade Key"]])
 
     def test_diamond_key(self):
         self.assertAccessDependency(self.locations_in("Evidence Room", "West Office", "Interrogation Room"),
-                                    [["Diamond Key x2"]])
+                                    [["Diamond Key"]])
 
     def test_heart_key(self):
         self.assertAccessDependency(self.locations_in("RPD Basement", "Watchman's Room", "Autopsy Room", "Arms Storage",
@@ -26,7 +26,7 @@ class TestKeyDoors(RE2TestBase):
 
     def test_club_key(self):
         self.assertAccessDependency(self.locations_in("Press Room", "Watchman's Room", "Autopsy Room"),
-                                    [["Club Key x3"]])
+                                    [["Club Key"]])
 
     def test_valve_handle(self):
         self.assertAccessDependency(self.locations_in("Storage Room", "Sewers Water Pool Side"),
@@ -49,7 +49,7 @@ class TestKeyDoors(RE2TestBase):
 
     def test_umbrella_key_card(self):
         self.assertAccessDependency(self.locations_in("Computer Room", "Active Treatment Room"),
-                                    [["Umbrella Key Card x2"]])
+                                    [["Umbrella Key Card"]])
 
     def test_mo_disk(self):
         self.assertAccessDependency(self.locations_in("Cargo Room", "Gate Platform"), [["MO Disk"]])
@@ -99,7 +99,7 @@ class TestGoal(RE2TestBase):
         self.assertTrue(self.multiworld.can_beat_game(self.state_without()))
 
     def test_goal_needs_each_story_key(self):
-        for item in ("Umbrella Key Card x2", "MO Disk", "Main Fuse", "Down Key", "Manhole Opener", "Heart Key"):
+        for item in ("Umbrella Key Card", "MO Disk", "Main Fuse", "Down Key", "Manhole Opener", "Heart Key"):
             with self.subTest(item=item):
                 self.assertFalse(self.multiworld.can_beat_game(self.state_without(item)))
 

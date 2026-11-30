@@ -49,9 +49,12 @@ NOT_PROGRESSION      = {0x31, 0x52, 0x57, 0x44, 0x45, 0x46, 0x50, 0x53, 0x56}
 FILLER_ITEM_NAME     = "Green Herb"
 
 
+def hides_amount(native_id: int) -> bool:
+    return native_id in WEAPONS_AND_UPGRADES or native_id == SMALL_KEY or native_id >= FIRST_KEY_ITEM
+
 def item_name(native_id: int, amount: int) -> str:
     name = NATIVE_ITEM_NAMES[native_id]
-    return name if amount == 1 else f"{name} x{amount}"
+    return name if amount == 1 or hides_amount(native_id) else f"{name} x{amount}"
 
 
 def item_id(native_id: int, amount: int) -> int:
@@ -82,3 +85,4 @@ def create_item(world: RE2World, name: str) -> RE2Item:
 
 def create_all_items(world: RE2World) -> None:
     world.multiworld.itempool += [world.create_item(item_name(*item)) for item in VANILLA_ITEMS]
+    
