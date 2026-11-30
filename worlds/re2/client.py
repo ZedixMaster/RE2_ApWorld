@@ -51,6 +51,9 @@ BOSS_BEATEN_BIT        = 0x01
 FACTORY_TURNTABLE_YARD = (4, 0x04)
 LAB_ELEVATOR_AREA      = (5, 0x06)
 
+TWO_SQUARE_ITEMS      = {0x0F}
+TWO_SQUARE_BOX_MARKER = 0x03
+
 
 def flag_is_set(flags: bytes, index: int) -> bool:
     start = (index // 32) * 4
@@ -191,12 +194,13 @@ class RE2Client(BizHawkClient):
             return
 
         native_id, amount = divmod(ctx.items_received[received_index].item, 1000)
+        box_marker        = TWO_SQUARE_BOX_MARKER if native_id in TWO_SQUARE_ITEMS else 0
         slot_address      = ITEM_BOX_ADDRESS + empty_slot * RECORD_SIZE
 
         await bizhawk.guarded_write(
             ctx.bizhawk_ctx,
             [
-                (slot_address, [native_id, amount, 0, 0], MAIN_RAM),
+                (slot_address, [native_id, amount, box_marker, 0], MAIN_RAM),
                 (RECEIVED_INDEX_ADDRESS, (received_index + 1).to_bytes(2, "little"), MAIN_RAM),
             ],
             [

@@ -50,6 +50,7 @@ REVIEW_DECISIONS = {
     ("ROOM20C0.RDT", 10): None,
     ("ROOM20D0.RDT", 20): None,
     ("ROOM20E0.RDT", 3):  (0x3C, 1, 56),
+    ("ROOM2140.RDT", 6):  None,     #Arms Storage - Sub Machinegun
     ("ROOM3010.RDT", 3):  None,
     ("ROOM3060.RDT", 2):  None,
     ("ROOM30B0.RDT", 4):  (0x5C, 3, 124),
@@ -64,6 +65,7 @@ REVIEW_DECISIONS = {
     ("ROOM6030.RDT", 13): None,
     ("ROOM6030.RDT", 15): None,
     ("ROOM6030.RDT", 17): None,
+    ("ROOM60A0.RDT", 13): None,     #Sleeping Quarters A - Flamethrower
     ("ROOM60C0.RDT", 7):  None,
     ("ROOM60F0.RDT", 2):  None,
     ("ROOM7040.RDT", 2):  (0x1E, 3, 78),

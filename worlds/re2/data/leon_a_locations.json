@@ -880,17 +880,6 @@
     "amount": 7
   },
   {
-    "name": "Arms Storage - Sub Machinegun",
-    "file": "ROOM2140.RDT",
-    "stage": 1,
-    "room": 20,
-    "aot_id": 6,
-    "global_id": 62,
-    "flag_index": 62,
-    "item_id": 15,
-    "amount": 100
-  },
-  {
     "name": "Autopsy Room - Red Card Key",
     "file": "ROOM2150.RDT",
     "stage": 1,
@@ -1417,17 +1406,6 @@
     "flag_index": 294,
     "item_id": 21,
     "amount": 7
-  },
-  {
-    "name": "Sleeping Quarters A - Flamethrower",
-    "file": "ROOM60A0.RDT",
-    "stage": 5,
-    "room": 10,
-    "aot_id": 13,
-    "global_id": 51,
-    "flag_index": 307,
-    "item_id": 16,
-    "amount": 100
   },
   {
     "name": "Cold Room - Main Fuse",
