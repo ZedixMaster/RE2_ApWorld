@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from room_names import ROOM_NAMES
+from spot_names import SPOT_NAMES
 
 # Item names from BioRand (MIT, Copyright (c) 2022-2026 Ted John): RE2/Re2ItemIds.cs
 ITEM_NAMES = {
@@ -59,7 +60,7 @@ REVIEW_DECISIONS = {
     ("ROOM40E0.RDT", 7):  (0x15, 7, 202),
     ("ROOM40E0.RDT", 8):  (0x14, 15, 203),
     ("ROOM4100.RDT", 4):  None,
-    ("ROOM4100.RDT", 6):  (0x23, 1, 180),
+    ("ROOM4100.RDT", 6):  None,
     ("ROOM5060.RDT", 2):  None,
     ("ROOM5070.RDT", 4):  (0x15, 7, 76),
     ("ROOM6030.RDT", 13): None,
@@ -230,7 +231,7 @@ def build_locations(chosen):
     for (file, aot_id), (item_type, amount, global_id) in sorted(chosen.items()):
         stage, room = stage_and_room(file)
         location = {
-            "name": f"{room_name(stage, room)} - {ITEM_NAMES[item_type]}",
+            "name": f"{room_name(stage, room)} - {SPOT_NAMES.get((file, aot_id), ITEM_NAMES[item_type])}",
             "file": file, "stage": stage, "room": room, "aot_id": aot_id,
             "global_id": global_id, "flag_index": flag_index(stage, global_id), "item_id": item_type, "amount": amount,
         }

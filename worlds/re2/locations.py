@@ -17,7 +17,7 @@ LOCATION_NAME_TO_ID = {
     location["name"]: LOCATION_ID_OFFSET + location["flag_index"] for location in LEON_A_LOCATIONS
 }
 
-EASTER_EGG_LOCATIONS = {"S.T.A.R.S. Office - Film D"}
+EASTER_EGG_LOCATIONS = {"S.T.A.R.S. Office - Wesker's Desk"}
 
 POINT_OF_NO_RETURN_REGIONS = {"City"}
 

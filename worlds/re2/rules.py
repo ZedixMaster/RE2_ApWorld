@@ -10,13 +10,13 @@ if TYPE_CHECKING:
 # Puzzle rewards whose pickup only appears once the puzzle is solved, in rooms that are otherwise open.
 # Entrance requirements live in regions.CONNECTIONS.
 LOCATION_RULES = {
-    "Main Hall - Spade Key":             {"Unicorn Medal": 1},
-    "Storage Room - King Plug":          {"Red Jewel": 2},
-    "Cog Room - Knight Plug":            {"Crank": 1, "Cog": 1},
-    "Lounge - Handgun Parts":            {"Small Key": 2},
-    "Waiting Room 1F - Handgun Bullets": {"Small Key": 2},
-    "Cold Room - Main Fuse":             {"Fuse Case": 1},
-    "P-4 Laboratory - Magnum Parts":     {"Weapon Storage Key": 1},
+    "Main Hall - Statue Urn":               {"Unicorn Medal": 1},
+    "Storage Room - Statue Chest":          {"Red Jewel": 2},
+    "Cog Room - Cogwheel Panel":            {"Crank": 1, "Cog": 1},
+    "Lounge - Small Key Desk":              {"Small Key": 2},
+    "Waiting Room 1F - Small Key Desk":     {"Small Key": 2},
+    "Cold Room - Control Panel":            {"Fuse Case": 1},
+    "P-4 Laboratory - Weapons Locker":      {"Weapon Storage Key": 1},
 }
 
 

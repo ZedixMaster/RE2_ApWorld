@@ -1,6 +1,6 @@
 [
   {
-    "name": "Kendo Gun Shop - Handgun Bullets 1",
+    "name": "Kendo Gun Shop - Shelves by Back Door",
     "file": "ROOM1010.RDT",
     "stage": 0,
     "room": 1,
@@ -11,7 +11,7 @@
     "amount": 15
   },
   {
-    "name": "Kendo Gun Shop - Handgun Bullets 2",
+    "name": "Kendo Gun Shop - Counter",
     "file": "ROOM1010.RDT",
     "stage": 0,
     "room": 1,
@@ -22,7 +22,7 @@
     "amount": 15
   },
   {
-    "name": "Kendo Gun Shop - Shotgun",
+    "name": "Kendo Gun Shop - Kendo's Body",
     "file": "ROOM1010.RDT",
     "stage": 0,
     "room": 1,
@@ -33,7 +33,7 @@
     "amount": 5
   },
   {
-    "name": "Basketball Yard - Handgun Bullets",
+    "name": "Basketball Yard - Back of the Van",
     "file": "ROOM1020.RDT",
     "stage": 0,
     "room": 2,
@@ -44,7 +44,7 @@
     "amount": 15
   },
   {
-    "name": "R.P.D. Courtyard - Green Herb",
+    "name": "R.P.D. Courtyard - Northeast Shrubbery",
     "file": "ROOM1030.RDT",
     "stage": 0,
     "room": 3,
@@ -55,7 +55,7 @@
     "amount": 1
   },
   {
-    "name": "R.P.D. Courtyard - Special Key",
+    "name": "R.P.D. Courtyard - Zombie Brad",
     "file": "ROOM1030.RDT",
     "stage": 0,
     "room": 3,
@@ -66,7 +66,7 @@
     "amount": 1
   },
   {
-    "name": "Outside Shed - Ink Ribbon",
+    "name": "Outside Shed - Typewriter Table 1",
     "file": "ROOM1060.RDT",
     "stage": 0,
     "room": 6,
@@ -77,7 +77,7 @@
     "amount": 3
   },
   {
-    "name": "Outside Shed - Handgun Bullets",
+    "name": "Outside Shed - Typewriter Table 2",
     "file": "ROOM1060.RDT",
     "stage": 0,
     "room": 6,
@@ -88,7 +88,7 @@
     "amount": 15
   },
   {
-    "name": "Outside Shed - Valve Handle",
+    "name": "Outside Shed - Floor by Table",
     "file": "ROOM1060.RDT",
     "stage": 0,
     "room": 6,
@@ -99,7 +99,7 @@
     "amount": 1
   },
   {
-    "name": "Helipad - Handgun Bullets",
+    "name": "Helipad - Helicopter Wreckage",
     "file": "ROOM1080.RDT",
     "stage": 0,
     "room": 8,
@@ -110,7 +110,7 @@
     "amount": 15
   },
   {
-    "name": "Crow Passage - Handgun Bullets",
+    "name": "Crow Passage - Dead Officer",
     "file": "ROOM1090.RDT",
     "stage": 0,
     "room": 9,
@@ -121,7 +121,7 @@
     "amount": 15
   },
   {
-    "name": "Storage Room - Diamond Key",
+    "name": "Storage Room - Wooden Box",
     "file": "ROOM10B0.RDT",
     "stage": 0,
     "room": 11,
@@ -132,7 +132,7 @@
     "amount": 2
   },
   {
-    "name": "Storage Room - Shotgun Shells",
+    "name": "Storage Room - Floor by Crates",
     "file": "ROOM10B0.RDT",
     "stage": 0,
     "room": 11,
@@ -143,7 +143,7 @@
     "amount": 7
   },
   {
-    "name": "Storage Room - Ink Ribbon",
+    "name": "Storage Room - Giant Vase",
     "file": "ROOM10B0.RDT",
     "stage": 0,
     "room": 11,
@@ -154,7 +154,7 @@
     "amount": 3
   },
   {
-    "name": "Storage Room - King Plug",
+    "name": "Storage Room - Statue Chest",
     "file": "ROOM10B0.RDT",
     "stage": 0,
     "room": 11,
@@ -165,7 +165,7 @@
     "amount": 1
   },
   {
-    "name": "West Stairway 2F - Red Jewel",
+    "name": "West Stairway 2F - Statue's Hand",
     "file": "ROOM10C0.RDT",
     "stage": 0,
     "room": 12,
@@ -176,7 +176,7 @@
     "amount": 1
   },
   {
-    "name": "West Stairway 2F - Handgun Bullets",
+    "name": "West Stairway 2F - Behind Main Statue",
     "file": "ROOM10C0.RDT",
     "stage": 0,
     "room": 12,
@@ -187,7 +187,7 @@
     "amount": 15
   },
   {
-    "name": "Waiting Room 2F - Ink Ribbon",
+    "name": "Waiting Room 2F - Secretary's Desk",
     "file": "ROOM10F0.RDT",
     "stage": 0,
     "room": 15,
@@ -198,7 +198,7 @@
     "amount": 3
   },
   {
-    "name": "Waiting Room 2F - Small Key",
+    "name": "Waiting Room 2F - Seats by Secretary's Desk",
     "file": "ROOM10F0.RDT",
     "stage": 0,
     "room": 15,
@@ -209,7 +209,7 @@
     "amount": 1
   },
   {
-    "name": "Cog Room - Knight Plug",
+    "name": "Cog Room - Cogwheel Panel",
     "file": "ROOM1110.RDT",
     "stage": 0,
     "room": 17,
@@ -220,7 +220,7 @@
     "amount": 1
   },
   {
-    "name": "Library - Bishop Plug",
+    "name": "Library - Bookcase Puzzle Panel",
     "file": "ROOM1120.RDT",
     "stage": 0,
     "room": 18,
@@ -231,7 +231,7 @@
     "amount": 1
   },
   {
-    "name": "Library - Red Herb",
+    "name": "Library - Small Table",
     "file": "ROOM1120.RDT",
     "stage": 0,
     "room": 18,
@@ -242,7 +242,7 @@
     "amount": 1
   },
   {
-    "name": "Lounge - Handgun Parts",
+    "name": "Lounge - Small Key Desk",
     "file": "ROOM1130.RDT",
     "stage": 0,
     "room": 19,
@@ -253,7 +253,7 @@
     "amount": 1
   },
   {
-    "name": "Lounge - Handgun Bullets",
+    "name": "Lounge - Corridor Locker",
     "file": "ROOM1130.RDT",
     "stage": 0,
     "room": 19,
@@ -264,7 +264,7 @@
     "amount": 15
   },
   {
-    "name": "S.T.A.R.S. Office - Unicorn Medal",
+    "name": "S.T.A.R.S. Office - Chris's Desk",
     "file": "ROOM1150.RDT",
     "stage": 0,
     "room": 21,
@@ -275,7 +275,7 @@
     "amount": 1
   },
   {
-    "name": "S.T.A.R.S. Office - Handgun Bullets",
+    "name": "S.T.A.R.S. Office - Behind Wesker's Desk",
     "file": "ROOM1150.RDT",
     "stage": 0,
     "room": 21,
@@ -286,7 +286,7 @@
     "amount": 15
   },
   {
-    "name": "S.T.A.R.S. Office - Shotgun",
+    "name": "S.T.A.R.S. Office - Weapons Locker",
     "file": "ROOM1150.RDT",
     "stage": 0,
     "room": 21,
@@ -297,7 +297,7 @@
     "amount": 5
   },
   {
-    "name": "S.T.A.R.S. Office - First Aid Spray",
+    "name": "S.T.A.R.S. Office - Medi-Pack by Rebecca's Desk",
     "file": "ROOM1150.RDT",
     "stage": 0,
     "room": 21,
@@ -308,7 +308,7 @@
     "amount": 1
   },
   {
-    "name": "S.T.A.R.S. Office - Film D",
+    "name": "S.T.A.R.S. Office - Wesker's Desk",
     "file": "ROOM1150.RDT",
     "stage": 0,
     "room": 21,
@@ -319,7 +319,7 @@
     "amount": 1
   },
   {
-    "name": "East Stairway 2F - Green Herb 1",
+    "name": "East Stairway - By 1F Door 1",
     "file": "ROOM1160.RDT",
     "stage": 0,
     "room": 22,
@@ -330,7 +330,7 @@
     "amount": 1
   },
   {
-    "name": "East Stairway 2F - Green Herb 2",
+    "name": "East Stairway - Balcony",
     "file": "ROOM1160.RDT",
     "stage": 0,
     "room": 22,
@@ -341,7 +341,7 @@
     "amount": 1
   },
   {
-    "name": "East Stairway 2F - Green Herb 3",
+    "name": "East Stairway - By 1F Door 2",
     "file": "ROOM1160.RDT",
     "stage": 0,
     "room": 22,
@@ -352,7 +352,7 @@
     "amount": 1
   },
   {
-    "name": "Back Alley - Handgun Bullets",
+    "name": "Back Alley - Trash Cans",
     "file": "ROOM1180.RDT",
     "stage": 0,
     "room": 24,
@@ -363,7 +363,7 @@
     "amount": 15
   },
   {
-    "name": "Bus - Handgun Bullets",
+    "name": "Bus - By the Entry Door",
     "file": "ROOM11A0.RDT",
     "stage": 0,
     "room": 26,
@@ -374,7 +374,7 @@
     "amount": 15
   },
   {
-    "name": "Main Hall - Ink Ribbon",
+    "name": "Main Hall - Reception Typewriter",
     "file": "ROOM2000.RDT",
     "stage": 1,
     "room": 0,
@@ -385,7 +385,7 @@
     "amount": 3
   },
   {
-    "name": "Main Hall - Spade Key",
+    "name": "Main Hall - Statue Urn",
     "file": "ROOM2000.RDT",
     "stage": 1,
     "room": 0,
@@ -396,7 +396,7 @@
     "amount": 2
   },
   {
-    "name": "Main Hall - Handgun Bullets",
+    "name": "Main Hall - Reception Desk",
     "file": "ROOM2000.RDT",
     "stage": 1,
     "room": 0,
@@ -407,7 +407,7 @@
     "amount": 30
   },
   {
-    "name": "Waiting Room 1F - Handgun Bullets",
+    "name": "Waiting Room 1F - Small Key Desk",
     "file": "ROOM2010.RDT",
     "stage": 1,
     "room": 1,
@@ -418,7 +418,7 @@
     "amount": 15
   },
   {
-    "name": "West Office - Heart Key",
+    "name": "West Office - Small Office Table",
     "file": "ROOM2020.RDT",
     "stage": 1,
     "room": 2,
@@ -429,7 +429,7 @@
     "amount": 1
   },
   {
-    "name": "West Office - Handgun Bullets",
+    "name": "West Office - Southeast Lockers",
     "file": "ROOM2020.RDT",
     "stage": 1,
     "room": 2,
@@ -440,7 +440,7 @@
     "amount": 15
   },
   {
-    "name": "West Office - Green Herb",
+    "name": "West Office - Northwest Corner",
     "file": "ROOM2020.RDT",
     "stage": 1,
     "room": 2,
@@ -451,7 +451,7 @@
     "amount": 1
   },
   {
-    "name": "File Storage - Handgun Bullets",
+    "name": "File Storage - Cabinet past the Steps",
     "file": "ROOM2030.RDT",
     "stage": 1,
     "room": 3,
@@ -462,7 +462,7 @@
     "amount": 15
   },
   {
-    "name": "File Storage - Ink Ribbon",
+    "name": "File Storage - Cabinet by Door",
     "file": "ROOM2030.RDT",
     "stage": 1,
     "room": 3,
@@ -473,7 +473,7 @@
     "amount": 3
   },
   {
-    "name": "File Storage - Crank",
+    "name": "File Storage - Top of Cabinet",
     "file": "ROOM2030.RDT",
     "stage": 1,
     "room": 3,
@@ -484,7 +484,7 @@
     "amount": 1
   },
   {
-    "name": "'L' Corridor - Handgun Bullets",
+    "name": "'L' Corridor - Near Dead Officer",
     "file": "ROOM2040.RDT",
     "stage": 1,
     "room": 4,
@@ -495,7 +495,7 @@
     "amount": 15
   },
   {
-    "name": "'L' Corridor - Green Herb",
+    "name": "'L' Corridor - By North Door",
     "file": "ROOM2040.RDT",
     "stage": 1,
     "room": 4,
@@ -506,7 +506,7 @@
     "amount": 1
   },
   {
-    "name": "Operations Room - Red Jewel",
+    "name": "Operations Room - Fireplace Painting",
     "file": "ROOM2060.RDT",
     "stage": 1,
     "room": 6,
@@ -517,7 +517,7 @@
     "amount": 1
   },
   {
-    "name": "Operations Room - Handgun Bullets",
+    "name": "Operations Room - Back Room Corner",
     "file": "ROOM2060.RDT",
     "stage": 1,
     "room": 6,
@@ -528,7 +528,7 @@
     "amount": 15
   },
   {
-    "name": "West Stairway 1F - Green Herb 1",
+    "name": "West Stairway 1F - Under the Stairs 1",
     "file": "ROOM2070.RDT",
     "stage": 1,
     "room": 7,
@@ -539,7 +539,7 @@
     "amount": 1
   },
   {
-    "name": "West Stairway 1F - Green Herb 2",
+    "name": "West Stairway 1F - Under the Stairs 2",
     "file": "ROOM2070.RDT",
     "stage": 1,
     "room": 7,
@@ -550,7 +550,7 @@
     "amount": 1
   },
   {
-    "name": "Dark Room - Handgun Bullets",
+    "name": "Dark Room - Drawers by Item Box",
     "file": "ROOM2080.RDT",
     "stage": 1,
     "room": 8,
@@ -561,7 +561,7 @@
     "amount": 15
   },
   {
-    "name": "Dark Room - Ink Ribbon",
+    "name": "Dark Room - Typewriter Table",
     "file": "ROOM2080.RDT",
     "stage": 1,
     "room": 8,
@@ -572,7 +572,7 @@
     "amount": 3
   },
   {
-    "name": "Evidence Room - Film A",
+    "name": "Evidence Room - Back Lockers",
     "file": "ROOM2090.RDT",
     "stage": 1,
     "room": 9,
@@ -583,7 +583,7 @@
     "amount": 1
   },
   {
-    "name": "Evidence Room - Shotgun Shells",
+    "name": "Evidence Room - Lockers by Door",
     "file": "ROOM2090.RDT",
     "stage": 1,
     "room": 9,
@@ -594,7 +594,7 @@
     "amount": 7
   },
   {
-    "name": "East Hallway - Green Herb",
+    "name": "East Hallway - Vending Machines",
     "file": "ROOM20A0.RDT",
     "stage": 1,
     "room": 10,
@@ -605,7 +605,7 @@
     "amount": 1
   },
   {
-    "name": "East Office / East Stairway 1F - Handgun Bullets",
+    "name": "East Office - Dead Officer",
     "file": "ROOM20B0.RDT",
     "stage": 1,
     "room": 11,
@@ -616,7 +616,7 @@
     "amount": 15
   },
   {
-    "name": "East Office / East Stairway 1F - Ink Ribbon",
+    "name": "East Office - Table by Small Office",
     "file": "ROOM20B0.RDT",
     "stage": 1,
     "room": 11,
@@ -627,7 +627,7 @@
     "amount": 3
   },
   {
-    "name": "East Office / East Stairway 1F - Shotgun Shells",
+    "name": "East Office - Safe",
     "file": "ROOM20B0.RDT",
     "stage": 1,
     "room": 11,
@@ -638,7 +638,7 @@
     "amount": 7
   },
   {
-    "name": "East Office / East Stairway 1F - Green Herb 1",
+    "name": "East Office - Behind Small Office Desk 1",
     "file": "ROOM20B0.RDT",
     "stage": 1,
     "room": 11,
@@ -649,7 +649,7 @@
     "amount": 1
   },
   {
-    "name": "East Office / East Stairway 1F - Green Herb 2",
+    "name": "East Office - Behind Small Office Desk 2",
     "file": "ROOM20B0.RDT",
     "stage": 1,
     "room": 11,
@@ -660,7 +660,7 @@
     "amount": 1
   },
   {
-    "name": "Interrogation Corridor - Red Herb",
+    "name": "Interrogation Corridor - By Press Room Door",
     "file": "ROOM20C0.RDT",
     "stage": 1,
     "room": 12,
@@ -671,7 +671,7 @@
     "amount": 1
   },
   {
-    "name": "Press Room - Cog",
+    "name": "Press Room - Carriage Painting",
     "file": "ROOM20D0.RDT",
     "stage": 1,
     "room": 13,
@@ -682,7 +682,7 @@
     "amount": 1
   },
   {
-    "name": "Press Room - Film B",
+    "name": "Press Room - Southeast Table",
     "file": "ROOM20D0.RDT",
     "stage": 1,
     "room": 13,
@@ -693,7 +693,7 @@
     "amount": 1
   },
   {
-    "name": "Press Room - First Aid Spray",
+    "name": "Press Room - Behind Microphone Stand",
     "file": "ROOM20D0.RDT",
     "stage": 1,
     "room": 13,
@@ -704,7 +704,7 @@
     "amount": 1
   },
   {
-    "name": "Interrogation Room / Observation Room - Rook Plug",
+    "name": "Interrogation Room / Observation Room - Interrogation Room Shelf",
     "file": "ROOM20E0.RDT",
     "stage": 1,
     "room": 14,
@@ -715,7 +715,7 @@
     "amount": 1
   },
   {
-    "name": "Interrogation Room / Observation Room - Small Key",
+    "name": "Interrogation Room / Observation Room - Observation Room Table",
     "file": "ROOM20E0.RDT",
     "stage": 1,
     "room": 14,
@@ -726,7 +726,7 @@
     "amount": 1
   },
   {
-    "name": "Interrogation Room / Observation Room - First Aid Spray",
+    "name": "Interrogation Room / Observation Room - Interrogation Room Table 1",
     "file": "ROOM20E0.RDT",
     "stage": 1,
     "room": 14,
@@ -737,7 +737,7 @@
     "amount": 1
   },
   {
-    "name": "Interrogation Room / Observation Room - Cord",
+    "name": "Interrogation Room / Observation Room - Interrogation Room Table 2",
     "file": "ROOM20E0.RDT",
     "stage": 1,
     "room": 14,
@@ -748,7 +748,7 @@
     "amount": 1
   },
   {
-    "name": "Watchman's Corridor - Green Herb 1",
+    "name": "Watchman's Corridor - By Entrance Door 1",
     "file": "ROOM20F0.RDT",
     "stage": 1,
     "room": 15,
@@ -759,7 +759,7 @@
     "amount": 1
   },
   {
-    "name": "Watchman's Corridor - Green Herb 2",
+    "name": "Watchman's Corridor - By Entrance Door 2",
     "file": "ROOM20F0.RDT",
     "stage": 1,
     "room": 15,
@@ -770,7 +770,7 @@
     "amount": 1
   },
   {
-    "name": "Watchman's Corridor - Shotgun Shells",
+    "name": "Watchman's Corridor - By the Mop",
     "file": "ROOM20F0.RDT",
     "stage": 1,
     "room": 15,
@@ -781,7 +781,7 @@
     "amount": 7
   },
   {
-    "name": "Watchman's Room - Magnum",
+    "name": "Watchman's Room - Bedside Table",
     "file": "ROOM2100.RDT",
     "stage": 1,
     "room": 16,
@@ -792,7 +792,7 @@
     "amount": 8
   },
   {
-    "name": "Watchman's Room - Shotgun Shells",
+    "name": "Watchman's Room - Lockers",
     "file": "ROOM2100.RDT",
     "stage": 1,
     "room": 16,
@@ -803,7 +803,7 @@
     "amount": 7
   },
   {
-    "name": "Watchman's Room - Ink Ribbon",
+    "name": "Watchman's Room - Center Table",
     "file": "ROOM2100.RDT",
     "stage": 1,
     "room": 16,
@@ -814,7 +814,7 @@
     "amount": 3
   },
   {
-    "name": "Basement Entrance - Handgun Bullets",
+    "name": "Basement Entrance - Crate by Double Doors",
     "file": "ROOM2110.RDT",
     "stage": 1,
     "room": 17,
@@ -825,7 +825,7 @@
     "amount": 15
   },
   {
-    "name": "Outside Area - Red Herb",
+    "name": "Outside Area - By Double Doors",
     "file": "ROOM2120.RDT",
     "stage": 1,
     "room": 18,
@@ -836,7 +836,7 @@
     "amount": 2
   },
   {
-    "name": "Generator Room - Green Herb",
+    "name": "Generator Room - Southwest Corner",
     "file": "ROOM2130.RDT",
     "stage": 1,
     "room": 19,
@@ -847,7 +847,7 @@
     "amount": 1
   },
   {
-    "name": "Arms Storage - Handgun Bullets 1",
+    "name": "Arms Storage - East Bench 1",
     "file": "ROOM2140.RDT",
     "stage": 1,
     "room": 20,
@@ -858,7 +858,7 @@
     "amount": 15
   },
   {
-    "name": "Arms Storage - Handgun Bullets 2",
+    "name": "Arms Storage - East Bench 2",
     "file": "ROOM2140.RDT",
     "stage": 1,
     "room": 20,
@@ -869,7 +869,7 @@
     "amount": 15
   },
   {
-    "name": "Arms Storage - Shotgun Shells",
+    "name": "Arms Storage - East Bench 3",
     "file": "ROOM2140.RDT",
     "stage": 1,
     "room": 20,
@@ -880,7 +880,7 @@
     "amount": 7
   },
   {
-    "name": "Autopsy Room - Red Card Key",
+    "name": "Autopsy Room - Cabinet Drawers",
     "file": "ROOM2150.RDT",
     "stage": 1,
     "room": 21,
@@ -891,7 +891,7 @@
     "amount": 1
   },
   {
-    "name": "Parking Lot - Green Herb",
+    "name": "Parking Lot - Northwest Corner",
     "file": "ROOM2160.RDT",
     "stage": 1,
     "room": 22,
@@ -902,7 +902,7 @@
     "amount": 1
   },
   {
-    "name": "Cell Block Entrance - Handgun Bullets",
+    "name": "Cell Block Entrance - Table by Cell Gate",
     "file": "ROOM2190.RDT",
     "stage": 1,
     "room": 25,
@@ -913,7 +913,7 @@
     "amount": 15
   },
   {
-    "name": "Kennel - Red Herb",
+    "name": "Kennel - Third Kennel",
     "file": "ROOM21A0.RDT",
     "stage": 1,
     "room": 26,
@@ -924,7 +924,7 @@
     "amount": 1
   },
   {
-    "name": "Kennel - Blue Herb",
+    "name": "Kennel - First Kennel",
     "file": "ROOM21A0.RDT",
     "stage": 1,
     "room": 26,
@@ -935,7 +935,7 @@
     "amount": 1
   },
   {
-    "name": "Cells - Manhole Opener",
+    "name": "Cells - Shelf by Second Cell",
     "file": "ROOM3010.RDT",
     "stage": 2,
     "room": 1,
@@ -946,7 +946,7 @@
     "amount": 1
   },
   {
-    "name": "Cells - Blue Herb",
+    "name": "Cells - First Cell 1",
     "file": "ROOM3010.RDT",
     "stage": 2,
     "room": 1,
@@ -957,7 +957,7 @@
     "amount": 1
   },
   {
-    "name": "Cells - Green Herb",
+    "name": "Cells - First Cell 2",
     "file": "ROOM3010.RDT",
     "stage": 2,
     "room": 1,
@@ -968,7 +968,7 @@
     "amount": 1
   },
   {
-    "name": "Construction Area / Construction Storage - Shotgun Shells",
+    "name": "Construction Area / Construction Storage - By the Elevator (Ada)",
     "file": "ROOM3070.RDT",
     "stage": 2,
     "room": 7,
@@ -979,7 +979,7 @@
     "amount": 7
   },
   {
-    "name": "Septic Pool Entrance - Club Key",
+    "name": "Septic Pool Entrance - Ada's Hand-Off",
     "file": "ROOM30B0.RDT",
     "stage": 2,
     "room": 11,
@@ -990,7 +990,7 @@
     "amount": 3
   },
   {
-    "name": "Storeroom West - Ink Ribbon",
+    "name": "Storeroom West - Typewriter Table",
     "file": "ROOM30C0.RDT",
     "stage": 2,
     "room": 12,
@@ -1001,7 +1001,7 @@
     "amount": 3
   },
   {
-    "name": "Storeroom West - Blue Herb",
+    "name": "Storeroom West - By the Item Box",
     "file": "ROOM30C0.RDT",
     "stage": 2,
     "room": 12,
@@ -1012,7 +1012,7 @@
     "amount": 1
   },
   {
-    "name": "Sewer North Passage - Blue Herb 1",
+    "name": "Sewer North Passage - By Control Room 2 Door 1",
     "file": "ROOM4020.RDT",
     "stage": 3,
     "room": 2,
@@ -1023,7 +1023,7 @@
     "amount": 1
   },
   {
-    "name": "Sewer North Passage - Blue Herb 2",
+    "name": "Sewer North Passage - By Control Room 2 Door 2",
     "file": "ROOM4020.RDT",
     "stage": 3,
     "room": 2,
@@ -1034,7 +1034,7 @@
     "amount": 1
   },
   {
-    "name": "Control Room 2 / Warehouse 2 - Ink Ribbon",
+    "name": "Control Room 2 / Warehouse 2 - Typewriter Table",
     "file": "ROOM4030.RDT",
     "stage": 3,
     "room": 3,
@@ -1045,7 +1045,7 @@
     "amount": 3
   },
   {
-    "name": "Control Room 2 / Warehouse 2 - First Aid Spray",
+    "name": "Control Room 2 / Warehouse 2 - Locker Opposite Elevator",
     "file": "ROOM4030.RDT",
     "stage": 3,
     "room": 3,
@@ -1056,7 +1056,7 @@
     "amount": 1
   },
   {
-    "name": "Control Room 2 / Warehouse 2 - Handgun Bullets",
+    "name": "Control Room 2 / Warehouse 2 - Small Cupboard",
     "file": "ROOM4030.RDT",
     "stage": 3,
     "room": 3,
@@ -1067,7 +1067,7 @@
     "amount": 30
   },
   {
-    "name": "Control Room 2 / Warehouse 2 - Shotgun Shells",
+    "name": "Control Room 2 / Warehouse 2 - Warehouse Corner Shelves",
     "file": "ROOM4030.RDT",
     "stage": 3,
     "room": 3,
@@ -1078,7 +1078,7 @@
     "amount": 7
   },
   {
-    "name": "Control Room 2 / Warehouse 2 - Magnum Rounds",
+    "name": "Control Room 2 / Warehouse 2 - Warehouse Shelves by Ladder",
     "file": "ROOM4030.RDT",
     "stage": 3,
     "room": 3,
@@ -1089,7 +1089,7 @@
     "amount": 8
   },
   {
-    "name": "Sewer Passage 1 - Wolf Medal",
+    "name": "Sewer Passage 1 - Bodies in Alcove 1",
     "file": "ROOM4050.RDT",
     "stage": 3,
     "room": 5,
@@ -1100,7 +1100,7 @@
     "amount": 1
   },
   {
-    "name": "Sewer Passage 1 - Shotgun Shells",
+    "name": "Sewer Passage 1 - Bodies in Alcove 2",
     "file": "ROOM4050.RDT",
     "stage": 3,
     "room": 5,
@@ -1111,7 +1111,7 @@
     "amount": 7
   },
   {
-    "name": "Water Pool - Ink Ribbon",
+    "name": "Water Pool - Typewriter Table 1",
     "file": "ROOM4080.RDT",
     "stage": 3,
     "room": 8,
@@ -1122,7 +1122,7 @@
     "amount": 3
   },
   {
-    "name": "Water Pool - Green Herb 1",
+    "name": "Water Pool - South Side Floor 1",
     "file": "ROOM4080.RDT",
     "stage": 3,
     "room": 8,
@@ -1133,7 +1133,7 @@
     "amount": 1
   },
   {
-    "name": "Water Pool - Green Herb 2",
+    "name": "Water Pool - South Side Floor 2",
     "file": "ROOM4080.RDT",
     "stage": 3,
     "room": 8,
@@ -1144,7 +1144,7 @@
     "amount": 1
   },
   {
-    "name": "Water Pool - Shotgun Shells",
+    "name": "Water Pool - Typewriter Table 2",
     "file": "ROOM4080.RDT",
     "stage": 3,
     "room": 8,
@@ -1155,7 +1155,7 @@
     "amount": 7
   },
   {
-    "name": "Upper Walkway - Eagle Medal",
+    "name": "Upper Walkway - Dead Sewer Worker",
     "file": "ROOM4090.RDT",
     "stage": 3,
     "room": 9,
@@ -1166,7 +1166,7 @@
     "amount": 1
   },
   {
-    "name": "Sewer Exit - Shotgun Shells",
+    "name": "Sewer Exit - Northwest Shelves 1",
     "file": "ROOM40E0.RDT",
     "stage": 3,
     "room": 14,
@@ -1177,7 +1177,7 @@
     "amount": 7
   },
   {
-    "name": "Sewer Exit - Handgun Bullets",
+    "name": "Sewer Exit - Northwest Shelves 2",
     "file": "ROOM40E0.RDT",
     "stage": 3,
     "room": 14,
@@ -1188,18 +1188,7 @@
     "amount": 15
   },
   {
-    "name": "Dumping Area - First Aid Spray",
-    "file": "ROOM4100.RDT",
-    "stage": 3,
-    "room": 16,
-    "aot_id": 6,
-    "global_id": 180,
-    "flag_index": 180,
-    "item_id": 35,
-    "amount": 1
-  },
-  {
-    "name": "Dumping Area - Ink Ribbon",
+    "name": "Dumping Area - Trash Piles",
     "file": "ROOM4100.RDT",
     "stage": 3,
     "room": 16,
@@ -1210,7 +1199,7 @@
     "amount": 3
   },
   {
-    "name": "Cable Car Platform - Weapon Storage Key",
+    "name": "Cable Car Platform - By the Flare Gun",
     "file": "ROOM5010.RDT",
     "stage": 4,
     "room": 1,
@@ -1221,7 +1210,7 @@
     "amount": 1
   },
   {
-    "name": "Factory Tunnel 1 - Shotgun Parts",
+    "name": "Factory Tunnel 1 - Corpse in North Branch",
     "file": "ROOM5020.RDT",
     "stage": 4,
     "room": 2,
@@ -1232,7 +1221,7 @@
     "amount": 1
   },
   {
-    "name": "Turntable Control Room - Ink Ribbon",
+    "name": "Turntable Control Room - Center Desk",
     "file": "ROOM5030.RDT",
     "stage": 4,
     "room": 3,
@@ -1243,7 +1232,7 @@
     "amount": 3
   },
   {
-    "name": "Turntable Control Room - Shotgun Shells",
+    "name": "Turntable Control Room - Desk by Control Panel 1",
     "file": "ROOM5030.RDT",
     "stage": 4,
     "room": 3,
@@ -1254,7 +1243,7 @@
     "amount": 7
   },
   {
-    "name": "Turntable Control Room - Magnum Rounds",
+    "name": "Turntable Control Room - Desk by Control Panel 2",
     "file": "ROOM5030.RDT",
     "stage": 4,
     "room": 3,
@@ -1265,7 +1254,7 @@
     "amount": 8
   },
   {
-    "name": "Turntable Control Room - First Aid Spray",
+    "name": "Turntable Control Room - Wall Cabinet",
     "file": "ROOM5030.RDT",
     "stage": 4,
     "room": 3,
@@ -1276,7 +1265,7 @@
     "amount": 1
   },
   {
-    "name": "Turntable Yard - Handgun Bullets",
+    "name": "Turntable Yard - Oil Drums",
     "file": "ROOM5040.RDT",
     "stage": 4,
     "room": 4,
@@ -1287,7 +1276,7 @@
     "amount": 15
   },
   {
-    "name": "Turntable Cabin - Down Key",
+    "name": "Turntable Cabin - Hook at Cabin Front",
     "file": "ROOM5050.RDT",
     "stage": 4,
     "room": 5,
@@ -1298,7 +1287,7 @@
     "amount": 1
   },
   {
-    "name": "Turntable Cabin - Magnum Rounds",
+    "name": "Turntable Cabin - Toilet Cubicle",
     "file": "ROOM5050.RDT",
     "stage": 4,
     "room": 5,
@@ -1309,7 +1298,7 @@
     "amount": 8
   },
   {
-    "name": "Factory Tunnel 2 - Green Herb 1",
+    "name": "Factory Tunnel 2 - East Branch Floor 1",
     "file": "ROOM5080.RDT",
     "stage": 4,
     "room": 8,
@@ -1320,7 +1309,7 @@
     "amount": 1
   },
   {
-    "name": "Factory Tunnel 2 - Green Herb 2",
+    "name": "Factory Tunnel 2 - East Branch Floor 2",
     "file": "ROOM5080.RDT",
     "stage": 4,
     "room": 8,
@@ -1331,7 +1320,7 @@
     "amount": 1
   },
   {
-    "name": "Security Room - Ink Ribbon",
+    "name": "Security Room - Typewriter Table",
     "file": "ROOM6070.RDT",
     "stage": 5,
     "room": 7,
@@ -1342,7 +1331,7 @@
     "amount": 3
   },
   {
-    "name": "Security Room - Green Herb",
+    "name": "Security Room - Top of File Cabinet",
     "file": "ROOM6070.RDT",
     "stage": 5,
     "room": 7,
@@ -1353,7 +1342,7 @@
     "amount": 1
   },
   {
-    "name": "Security Room - Shotgun Shells",
+    "name": "Security Room - Back Locker",
     "file": "ROOM6070.RDT",
     "stage": 5,
     "room": 7,
@@ -1364,7 +1353,7 @@
     "amount": 7
   },
   {
-    "name": "Security Room - Magnum Rounds",
+    "name": "Security Room - Desk Opposite Bed",
     "file": "ROOM6070.RDT",
     "stage": 5,
     "room": 7,
@@ -1375,7 +1364,7 @@
     "amount": 8
   },
   {
-    "name": "Sleeping Quarters B - Ink Ribbon",
+    "name": "Sleeping Quarters B - Desk by Door",
     "file": "ROOM6090.RDT",
     "stage": 5,
     "room": 9,
@@ -1386,7 +1375,7 @@
     "amount": 3
   },
   {
-    "name": "Sleeping Quarters B - Shotgun Shells 1",
+    "name": "Sleeping Quarters B - Lockers 1",
     "file": "ROOM6090.RDT",
     "stage": 5,
     "room": 9,
@@ -1397,7 +1386,7 @@
     "amount": 7
   },
   {
-    "name": "Sleeping Quarters B - Shotgun Shells 2",
+    "name": "Sleeping Quarters B - Lockers 2",
     "file": "ROOM6090.RDT",
     "stage": 5,
     "room": 9,
@@ -1408,7 +1397,7 @@
     "amount": 7
   },
   {
-    "name": "Cold Room - Main Fuse",
+    "name": "Cold Room - Control Panel",
     "file": "ROOM60D0.RDT",
     "stage": 5,
     "room": 13,
@@ -1419,7 +1408,7 @@
     "amount": 1
   },
   {
-    "name": "Cold Room - Fuse Case",
+    "name": "Cold Room - Unit Opposite Control Panel",
     "file": "ROOM60D0.RDT",
     "stage": 5,
     "room": 13,
@@ -1430,7 +1419,7 @@
     "amount": 1
   },
   {
-    "name": "Cold Room - First Aid Spray",
+    "name": "Cold Room - Barrel",
     "file": "ROOM60D0.RDT",
     "stage": 5,
     "room": 13,
@@ -1441,7 +1430,7 @@
     "amount": 1
   },
   {
-    "name": "Level 4 Walkway - Green Herb 1",
+    "name": "Level 4 Walkway - Floor 1",
     "file": "ROOM60E0.RDT",
     "stage": 5,
     "room": 14,
@@ -1452,7 +1441,7 @@
     "amount": 1
   },
   {
-    "name": "Level 4 Walkway - Green Herb 2",
+    "name": "Level 4 Walkway - Floor 2",
     "file": "ROOM60E0.RDT",
     "stage": 5,
     "room": 14,
@@ -1463,7 +1452,7 @@
     "amount": 1
   },
   {
-    "name": "Active Treatment Experimentation Room - Magnum Rounds",
+    "name": "Active Treatment Experimentation Room - Stretcher by Door 1",
     "file": "ROOM6100.RDT",
     "stage": 5,
     "room": 16,
@@ -1474,7 +1463,7 @@
     "amount": 8
   },
   {
-    "name": "Active Treatment Experimentation Room - MO Disk",
+    "name": "Active Treatment Experimentation Room - Operating Table",
     "file": "ROOM6100.RDT",
     "stage": 5,
     "room": 16,
@@ -1485,7 +1474,7 @@
     "amount": 1
   },
   {
-    "name": "Active Treatment Experimentation Room - First Aid Spray",
+    "name": "Active Treatment Experimentation Room - Stretcher by Door 2",
     "file": "ROOM6100.RDT",
     "stage": 5,
     "room": 16,
@@ -1496,7 +1485,7 @@
     "amount": 1
   },
   {
-    "name": "Lab Entry Corridor - Red Herb",
+    "name": "Lab Entry Corridor - Southwest Corner",
     "file": "ROOM6140.RDT",
     "stage": 5,
     "room": 20,
@@ -1507,7 +1496,7 @@
     "amount": 1
   },
   {
-    "name": "P-4 Laboratory - Umbrella Key Card",
+    "name": "P-4 Laboratory - East Bench",
     "file": "ROOM6150.RDT",
     "stage": 5,
     "room": 21,
@@ -1518,7 +1507,7 @@
     "amount": 2
   },
   {
-    "name": "P-4 Laboratory - Magnum Parts",
+    "name": "P-4 Laboratory - Weapons Locker",
     "file": "ROOM6150.RDT",
     "stage": 5,
     "room": 21,
@@ -1529,7 +1518,7 @@
     "amount": 1
   },
   {
-    "name": "P-4 Laboratory - Ink Ribbon",
+    "name": "P-4 Laboratory - End of North Bench",
     "file": "ROOM6150.RDT",
     "stage": 5,
     "room": 21,
@@ -1540,7 +1529,7 @@
     "amount": 3
   },
   {
-    "name": "Level 5 Walkway / Central Corridor - Green Herb 1",
+    "name": "Level 5 Walkway / Central Corridor - By Gateway Shutter 1",
     "file": "ROOM6160.RDT",
     "stage": 5,
     "room": 22,
@@ -1551,7 +1540,7 @@
     "amount": 1
   },
   {
-    "name": "Level 5 Walkway / Central Corridor - Green Herb 2",
+    "name": "Level 5 Walkway / Central Corridor - By Gateway Shutter 2",
     "file": "ROOM6160.RDT",
     "stage": 5,
     "room": 22,
@@ -1562,7 +1551,7 @@
     "amount": 1
   },
   {
-    "name": "Level 5 Walkway / Central Corridor - Green Herb 3",
+    "name": "Level 5 Walkway / Central Corridor - By Gateway Shutter 3",
     "file": "ROOM6160.RDT",
     "stage": 5,
     "room": 22,

@@ -71,10 +71,10 @@ class TestMultiItemLocks(RE2TestBase):
         first_jewel, second_jewel = self.get_items_by_name("Red Jewel")
 
         state.collect(first_jewel)
-        self.assertFalse(state.can_reach_location("Storage Room - King Plug", self.player))
+        self.assertFalse(state.can_reach_location("Storage Room - Statue Chest", self.player))
 
         state.collect(second_jewel)
-        self.assertTrue(state.can_reach_location("Storage Room - King Plug", self.player))
+        self.assertTrue(state.can_reach_location("Storage Room - Statue Chest", self.player))
 
     def test_every_medal_is_needed(self):
         for medal in MEDALS:
@@ -82,7 +82,7 @@ class TestMultiItemLocks(RE2TestBase):
                 self.assertFalse(self.state_without(medal).can_reach_region("Factory", self.player))
 
     def test_small_key_desks_need_both_keys(self):
-        for desk in ("Lounge - Handgun Parts", "Waiting Room 1F - Handgun Bullets"):
+        for desk in ("Lounge - Small Key Desk", "Waiting Room 1F - Small Key Desk"):
             with self.subTest(desk = desk):
                 state = self.state_without("Small Key")
                 first_key, second_key = self.get_items_by_name("Small Key")
@@ -106,5 +106,5 @@ class TestGoal(RE2TestBase):
 
 class TestTurntable(RE2TestBase):
     def test_lab_accepts_pre_turntable_keys(self):
-        location = self.multiworld.get_location("Security Room - Shotgun Shells", self.player)
+        location = self.multiworld.get_location("Security Room - Back Locker", self.player)
         self.assertTrue(location.item_rule(self.get_item_by_name("Valve Handle")))
