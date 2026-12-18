@@ -5,14 +5,10 @@ from typing import TYPE_CHECKING
 from worlds import _bizhawk as bizhawk
 from worlds._bizhawk.client import BizHawkClient
 
+from . import memory_map as ram
+
 if TYPE_CHECKING:
     from worlds._bizhawk.context import BizHawkClientContext
-
-# Constants
-MAIN_RAM = "MainRAM"
-FLAG_TABLE_ADDRESS = 0x0A78C8
-FLAG_TABLE_SIGNATURE_BYTES = bytes([0x74, 0xFB, 0x0C, 0x80, 0xD8, 0xFB, 0x0C, 0x80, 0xDC, 0xFB, 0x0C, 0x80])
-
 
 class RE2Client(BizHawkClient):
     game = "Resident Evil 2"
@@ -20,11 +16,11 @@ class RE2Client(BizHawkClient):
     patch_suffix = None
 
     async def validate_rom(self, ctx: BizHawkClientContext) -> bool:
-        ram_validation = [(FLAG_TABLE_ADDRESS, len(FLAG_TABLE_SIGNATURE_BYTES), MAIN_RAM)]
+        ram_validation = [(ram.FLAG_TABLE_ADDRESS, len(ram.FLAG_TABLE_SIGNATURE_BYTES), ram.MAIN_RAM)]
         try:
             flag_bytes = await bizhawk.read(ctx.bizhawk_ctx, ram_validation)
 
-            if flag_bytes[0] != FLAG_TABLE_SIGNATURE_BYTES:
+            if flag_bytes[0] != ram.FLAG_TABLE_SIGNATURE_BYTES:
                 return False
         except bizhawk.RequestFailedError:
             return False
