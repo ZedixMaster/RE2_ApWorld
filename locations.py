@@ -19,8 +19,8 @@ class LocationData(NamedTuple):
     vanilla_amount: int
 
 LOCATION_TABLE = {
-    "Kendo Gun Shop - South East Counter": LocationData(1000, 0, 0, 0x01, 8, 0x14, 15),
-    "Kendo Gun Shop - Back Door Shelves": LocationData(1001, 1, 0, 0x01, 9, 0x14, 15),
+    "Kendo Gun Shop - South East Counter": LocationData(1000, 1, 0, 0x01, 9, 0x14, 15),
+    "Kendo Gun Shop - Back Door Shelves": LocationData(1001, 0, 0, 0x01, 8, 0x14, 15),
     "Kendo Gun Shop - Kendo's Body": LocationData(1002, 15, 0, 0x01, 11, 0x07, 5)
 }
 
