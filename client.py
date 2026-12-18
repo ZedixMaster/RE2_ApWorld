@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 from typing import TYPE_CHECKING
 
 from worlds import _bizhawk as bizhawk
@@ -9,6 +10,9 @@ from . import memory_map as ram
 
 if TYPE_CHECKING:
     from worlds._bizhawk.context import BizHawkClientContext
+
+logger = logging.getLogger("Client")
+
 
 class RE2Client(BizHawkClient):
     game = "Resident Evil 2"
@@ -32,4 +36,28 @@ class RE2Client(BizHawkClient):
         return True
 
     async def game_watcher(self, ctx: BizHawkClientContext) -> None:
-        pass
+        if ctx.slot is None:
+            return
+
+        # Guards checking if the right scenario and difficulty were selected, also using the lighter to determine if in game
+        guard_checks = [
+            (ram.LIGHTER_SLOT_ADDRESS, len(ram.IN_GAME_LIGHTER_BYTES), ram.MAIN_RAM),
+            (ram.DIFFICULTY_ADDRESS, 1, ram.MAIN_RAM),
+            (ram.CHARACTER_SCENARIO_ADDRESS, 1, ram.MAIN_RAM)
+        ]
+
+        try:
+            lighter, difficulty, scenario = await bizhawk.read(ctx.bizhawk_ctx, guard_checks)
+        except bizhawk.RequestFailedError:
+            return
+
+        if lighter != ram.IN_GAME_LIGHTER_BYTES:
+            return
+        
+        if difficulty[0] != ram.NORMAL_DIFFICULTY:
+            return
+        
+        if scenario[0] & ram.CLAIRE_OR_B_MASK:
+            return
+
+        logger.info("guards passed")
