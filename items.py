@@ -21,6 +21,8 @@ ITEM_TABLE = {
 
 ITEM_NAME_TO_ID = { name: data.ap_id for name, data in ITEM_TABLE.items() }
 
+ITEM_ID_TO_DATA = { data.ap_id: data for data in ITEM_TABLE.values() }
+
 class RE2Item(Item):
     game = "Resident Evil 2"
 

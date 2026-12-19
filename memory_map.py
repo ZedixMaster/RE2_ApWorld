@@ -15,7 +15,6 @@ FLAG_TABLE_SIGNATURE_BYTES = bytes([
     0xDC, 0xFB, 0x0C, 0x80
 ])
 
-
 # --- In Game Guards ---------------------------------------------------------
 
 LIGHTER_SLOT_ADDRESS = 0x0D4A64
@@ -24,3 +23,18 @@ DIFFICULTY_ADDRESS = 0x0CFB74
 NORMAL_DIFFICULTY = 0x40
 CHARACTER_SCENARIO_ADDRESS = 0x0CFBDB
 CLAIRE_OR_B_MASK =  0xC0
+
+# --- Pickup Flags ------------------------------------------------------------
+
+PICKUP_FLAGS_ADDRESS = 0x0D48BC
+PICKUP_FLAGS_SIZE = 64
+
+RECEIVED_COUNT_ADDRESS = 0x0D48F8       # Unused address to keep track of collected items
+RECEIVED_COUNT_SIZE = 2
+
+# --- Item Box ---------------------------------------------------------------
+
+ITEM_BOX_ADDRESS = 0x0D4A68
+ITEM_BOX_SLOT_COUNT = 64
+ITEM_BOX_SLOT_SIZE = 4
+ITEM_BOX_SIZE = ITEM_BOX_SLOT_SIZE * ITEM_BOX_SLOT_COUNT
