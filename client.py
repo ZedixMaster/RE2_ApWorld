@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 from worlds import _bizhawk as bizhawk
 from worlds._bizhawk.client import BizHawkClient
 
-from . import memory_map as ram, flags, locations, items
+from . import memory_map as ram, flags, locations, items, aot
 
 if TYPE_CHECKING:
     from worlds._bizhawk.context import BizHawkClientContext
@@ -57,12 +57,14 @@ class RE2Client(BizHawkClient):
             (ram.CHARACTER_SCENARIO_ADDRESS, 1, ram.MAIN_RAM),
             (ram.PICKUP_FLAGS_ADDRESS, ram.PICKUP_FLAGS_SIZE, ram.MAIN_RAM),
             (ram.RECEIVED_COUNT_ADDRESS, ram.RECEIVED_COUNT_SIZE, ram.MAIN_RAM),
-            (ram.ITEM_BOX_ADDRESS, ram.ITEM_BOX_SIZE, ram.MAIN_RAM)
+            (ram.ITEM_BOX_ADDRESS, ram.ITEM_BOX_SIZE, ram.MAIN_RAM),
+            (ram.STAGE_ADDRESS, 1, ram.MAIN_RAM),
+            (ram.ROOM_ADDRESS, 1, ram.MAIN_RAM)
         ]
 
         # Check if bizhawk reads addresses successfully
         try:
-            lighter, difficulty, scenario, pickup_flags, received_count_bytes, box = await bizhawk.read(ctx.bizhawk_ctx, ram_ranges)
+            lighter, difficulty, scenario, pickup_flags, received_count_bytes, box, stage, room = await bizhawk.read(ctx.bizhawk_ctx, ram_ranges)
         except bizhawk.RequestFailedError:
             return
 
@@ -75,6 +77,10 @@ class RE2Client(BizHawkClient):
         if scenario[0] & ram.CLAIRE_OR_B_MASK:
             return
 
+        # Remove vanilla item from rooms before delivery
+        await self.rewrite_vanilla_pickups(ctx, stage[0], room[0])
+
+        # Send checks and deliver items when check is performed
         await self.send_new_checks(ctx, pickup_flags)
         await self.deliver_next_item(ctx, received_count_bytes, box)
 
@@ -118,3 +124,70 @@ class RE2Client(BizHawkClient):
                 checked_location_ids.append(data.ap_id)
 
         await ctx.check_locations(checked_location_ids)
+
+    async def rewrite_vanilla_pickups(self, ctx: BizHawkClientContext, stage: int, room: int) -> None:
+        # Build list of locations in the room, if none then return
+        location_list = []
+        for location in locations.LOCATION_TABLE.values():
+            if location.stage == stage and location.room == room:
+                location_list.append(location)
+
+        if not location_list:
+            return
+
+        read_list = []
+        for location in location_list:
+            read_list.append((ram.AOT_POINTER_TABLE_ADDRESS + location.aot_id * ram.AOT_POINTER_SIZE, ram.AOT_POINTER_SIZE, ram.MAIN_RAM))
+
+        try:
+            pointer_results = await bizhawk.read(ctx.bizhawk_ctx, read_list)
+        except bizhawk.RequestFailedError:
+            return
+
+        # Use zip as the results come back in the same order as the locations
+        pairs = []
+        for location, result in zip(location_list, pointer_results):
+            opcode_address = aot.opcode_address_from_pointer(result)
+            if opcode_address is not None:
+                pairs.append((location, opcode_address))
+
+        if not pairs:
+            return
+
+        instruction_reads = []
+        for _, opcode_address in pairs:
+            instruction_reads.append((opcode_address, aot.ITEM_AOT_READ_SIZE, ram.MAIN_RAM))
+
+        try:
+            instruction_results = await bizhawk.read(ctx.bizhawk_ctx, instruction_reads)
+        except bizhawk.RequestFailedError:
+            return
+
+        for (location, opcode_address), instruction in zip(pairs, instruction_results):
+            vanilla_bytes = aot.item_bytes(location.vanilla_native_id, location.vanilla_amount)
+
+            if instruction[0] != aot.ITEM_AOT_OPCODE:
+                continue
+
+            if instruction[1] != location.aot_id:
+                continue
+
+            if instruction[aot.ITEM_TYPE_OFFSET:] != vanilla_bytes:
+                continue
+
+            item_address = opcode_address + aot.ITEM_TYPE_OFFSET
+
+            write_list = [
+                (item_address, aot.PLACEHOLDER_ITEM_BYTES, ram.MAIN_RAM)
+            ]
+
+            guard_list = [
+                (opcode_address, instruction[:2], ram.MAIN_RAM),
+                (item_address, vanilla_bytes, ram.MAIN_RAM)
+            ]
+
+            try:
+                # Use Guarded write to protect from door transitions confusing a different room's instructions
+                await bizhawk.guarded_write(ctx.bizhawk_ctx, write_list, guard_list)
+            except bizhawk.RequestFailedError:
+                return
