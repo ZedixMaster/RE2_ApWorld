@@ -7,6 +7,7 @@ from BaseClasses import Item, ItemClassification
 if TYPE_CHECKING:
     from .world import RE2World
 
+
 class ItemData(NamedTuple):
     ap_id: int
     native_id: int
@@ -23,8 +24,10 @@ ITEM_NAME_TO_ID = { name: data.ap_id for name, data in ITEM_TABLE.items() }
 
 ITEM_ID_TO_DATA = { data.ap_id: data for data in ITEM_TABLE.values() }
 
+
 class RE2Item(Item):
     game = "Resident Evil 2"
+
 
 def create_all_items(world: RE2World) -> None:
     itempool: list[Item] = [
@@ -37,10 +40,12 @@ def create_all_items(world: RE2World) -> None:
 
     world.multiworld.itempool += itempool
 
+
 def create_item_with_correct_classification(world: RE2World, name: str) -> RE2Item:
     item_data = ITEM_TABLE[name]
 
     return RE2Item(name, item_data.classification, item_data.ap_id, world.player)
+
 
 def get_random_filler_item_name(world: RE2World) -> str:
     return "Green Herb"

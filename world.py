@@ -2,6 +2,7 @@ from worlds.AutoWorld import World
 
 from . import items, locations, regions, rules
 
+
 class RE2World(World):
     game = "Resident Evil 2"
 

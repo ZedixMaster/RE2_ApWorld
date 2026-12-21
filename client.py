@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import logging
 from typing import NamedTuple, TYPE_CHECKING
 
 from worlds import _bizhawk as bizhawk
@@ -10,8 +9,6 @@ from . import memory_map as ram, flags, locations, items, aot
 
 if TYPE_CHECKING:
     from worlds._bizhawk.context import BizHawkClientContext
-
-logger = logging.getLogger("Client")
 
 
 def find_empty_box_slot(item_box_bytes: bytes) -> int | None:
@@ -31,6 +28,32 @@ class RewriteTarget(NamedTuple):
     address: int
     opcode: int
     item_offset: int
+
+    @property
+    def item_address(self) -> int:
+        return self.address + self.item_offset
+
+    @property
+    def vanilla_bytes(self) -> bytes:
+        return aot.item_bytes(self.location.vanilla_native_id, self.location.vanilla_amount)
+
+
+# Each location gets a target for the item with a 4E opcode, and a 46 if it has a reset offset.  Null pointers are skipped
+def build_rewrite_targets(location_list: list[locations.LocationData], pointer_results: list[bytes]) -> list[RewriteTarget]:
+    targets: list[RewriteTarget] = []
+    for location, pointer_bytes in zip(location_list, pointer_results):
+        opcode_address = aot.opcode_address_from_pointer(pointer_bytes)
+        if opcode_address is not None:
+            targets.append(RewriteTarget(location, opcode_address, aot.ITEM_AOT_OPCODE, aot.ITEM_TYPE_OFFSET))
+
+            if location.reset_offset is not None:
+                targets.append(RewriteTarget(location, opcode_address + location.reset_offset, aot.ITEM_AOT_RESET_OPCODE, aot.RESET_ITEM_TYPE_OFFSET))
+
+    return targets
+
+
+def is_vanilla(target: RewriteTarget, instruction: bytes) -> bool:
+    return instruction[0] == target.opcode and instruction[1] == target.location.aot_id and instruction[target.item_offset:] == target.vanilla_bytes
 
 
 class RE2Client(BizHawkClient):
@@ -58,7 +81,6 @@ class RE2Client(BizHawkClient):
         if ctx.slot is None:
             return
 
-        # Guards checking if the right scenario and difficulty were selected, also using the lighter to determine if in game
         ram_ranges = [
             (ram.LIGHTER_SLOT_ADDRESS, len(ram.IN_GAME_LIGHTER_BYTES), ram.MAIN_RAM),
             (ram.DIFFICULTY_ADDRESS, 1, ram.MAIN_RAM),
@@ -70,12 +92,13 @@ class RE2Client(BizHawkClient):
             (ram.ROOM_ADDRESS, 1, ram.MAIN_RAM)
         ]
 
-        # Check if bizhawk reads addresses successfully
         try:
-            lighter, difficulty, scenario, pickup_flags, received_count_bytes, box, stage, room = await bizhawk.read(ctx.bizhawk_ctx, ram_ranges)
+            lighter, difficulty, scenario, pickup_flags, received_count_bytes, item_box, stage, room = await bizhawk.read(ctx.bizhawk_ctx, ram_ranges)
         except bizhawk.RequestFailedError:
             return
 
+
+        # Guards checking if the right scenario and difficulty were selected, also using the lighter to determine if in game
         if lighter != ram.IN_GAME_LIGHTER_BYTES:
             return
         
@@ -85,12 +108,12 @@ class RE2Client(BizHawkClient):
         if scenario[0] & ram.CLAIRE_OR_B_MASK:
             return
 
-        # Remove vanilla item from rooms before delivery
+        # Replace vanilla items with the randomized pickup
         await self.rewrite_vanilla_pickups(ctx, stage[0], room[0])
 
         # Send checks and deliver items when check is performed
         await self.send_new_checks(ctx, pickup_flags)
-        await self.deliver_next_item(ctx, received_count_bytes, box)
+        await self.deliver_next_item(ctx, received_count_bytes, item_box)
 
     async def deliver_next_item(self, ctx: BizHawkClientContext, received_count_bytes: bytes, item_box: bytes) -> None:
         received_count = int.from_bytes(received_count_bytes, "little")
@@ -134,11 +157,7 @@ class RE2Client(BizHawkClient):
         await ctx.check_locations(checked_location_ids)
 
     async def rewrite_vanilla_pickups(self, ctx: BizHawkClientContext, stage: int, room: int) -> None:
-        # Build list of locations in the room, if none then return
-        location_list: list[locations.LocationData] = []
-        for location in locations.LOCATION_TABLE.values():
-            if location.stage == stage and location.room == room:
-                location_list.append(location)
+        location_list = locations.locations_in_room(stage, room)
 
         if not location_list:
             return
@@ -152,16 +171,7 @@ class RE2Client(BizHawkClient):
         except bizhawk.RequestFailedError:
             return
 
-        # Use zip as the results come back in the same order as the locations, some items have reset locations
-        targets: list[RewriteTarget] = []
-        for location, result in zip(location_list, pointer_results):
-            opcode_address = aot.opcode_address_from_pointer(result)
-            if opcode_address is not None:
-                targets.append(RewriteTarget(location, opcode_address, aot.ITEM_AOT_OPCODE, aot.ITEM_TYPE_OFFSET))
-
-                if location.reset_offset is not None:
-                    targets.append(RewriteTarget(location, opcode_address + location.reset_offset, aot.ITEM_AOT_RESET_OPCODE, aot.RESET_ITEM_TYPE_OFFSET))
-
+        targets = build_rewrite_targets(location_list, pointer_results)
         if not targets:
             return
 
@@ -175,26 +185,16 @@ class RE2Client(BizHawkClient):
             return
 
         for target, instruction in zip(targets, instruction_results):
-            vanilla_bytes = aot.item_bytes(target.location.vanilla_native_id, target.location.vanilla_amount)
-
-            if instruction[0] != target.opcode:
+            if not is_vanilla(target, instruction):
                 continue
-
-            if instruction[1] != target.location.aot_id:
-                continue
-
-            if instruction[target.item_offset:] != vanilla_bytes:
-                continue
-
-            item_address = target.address + target.item_offset
 
             write_list = [
-                (item_address, aot.PLACEHOLDER_ITEM_BYTES, ram.MAIN_RAM)
+                (target.item_address, aot.PLACEHOLDER_ITEM_BYTES, ram.MAIN_RAM)
             ]
 
             guard_list = [
                 (target.address, instruction[:2], ram.MAIN_RAM),
-                (item_address, vanilla_bytes, ram.MAIN_RAM)
+                (target.item_address, target.vanilla_bytes, ram.MAIN_RAM)
             ]
 
             try:
