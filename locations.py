@@ -17,11 +17,12 @@ class LocationData(NamedTuple):
     aot_id: int
     vanilla_native_id: int
     vanilla_amount: int
+    reset_offset: int | None = None     # Distance in RAM away from the item opcode that switches the item on
 
 LOCATION_TABLE = {
     "Kendo Gun Shop - South East Counter": LocationData(1000, 1, 0, 0x01, 9, 0x14, 15),
     "Kendo Gun Shop - Back Door Shelves": LocationData(1001, 0, 0, 0x01, 8, 0x14, 15),
-    "Kendo Gun Shop - Kendo's Body": LocationData(1002, 15, 0, 0x01, 11, 0x07, 4)
+    "Kendo Gun Shop - Kendo's Body": LocationData(1002, 15, 0, 0x01, 11, 0x07, 4, 0xDE0)
 }
 
 LOCATION_NAME_TO_ID = { name: data.ap_id for name, data in LOCATION_TABLE.items() }

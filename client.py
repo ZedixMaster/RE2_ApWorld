@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import logging
-from typing import TYPE_CHECKING
+from typing import NamedTuple, TYPE_CHECKING
 
 from worlds import _bizhawk as bizhawk
 from worlds._bizhawk.client import BizHawkClient
@@ -24,6 +24,14 @@ def find_empty_box_slot(item_box_bytes: bytes) -> int | None:
             return slot_index
 
     return None
+
+
+class RewriteTarget(NamedTuple):
+    location: locations.LocationData
+    address: int
+    opcode: int
+    item_offset: int
+
 
 class RE2Client(BizHawkClient):
     game = "Resident Evil 2"
@@ -127,7 +135,7 @@ class RE2Client(BizHawkClient):
 
     async def rewrite_vanilla_pickups(self, ctx: BizHawkClientContext, stage: int, room: int) -> None:
         # Build list of locations in the room, if none then return
-        location_list = []
+        location_list: list[locations.LocationData] = []
         for location in locations.LOCATION_TABLE.values():
             if location.stage == stage and location.room == room:
                 location_list.append(location)
@@ -144,45 +152,48 @@ class RE2Client(BizHawkClient):
         except bizhawk.RequestFailedError:
             return
 
-        # Use zip as the results come back in the same order as the locations
-        pairs = []
+        # Use zip as the results come back in the same order as the locations, some items have reset locations
+        targets: list[RewriteTarget] = []
         for location, result in zip(location_list, pointer_results):
             opcode_address = aot.opcode_address_from_pointer(result)
             if opcode_address is not None:
-                pairs.append((location, opcode_address))
+                targets.append(RewriteTarget(location, opcode_address, aot.ITEM_AOT_OPCODE, aot.ITEM_TYPE_OFFSET))
 
-        if not pairs:
+                if location.reset_offset is not None:
+                    targets.append(RewriteTarget(location, opcode_address + location.reset_offset, aot.ITEM_AOT_RESET_OPCODE, aot.RESET_ITEM_TYPE_OFFSET))
+
+        if not targets:
             return
 
         instruction_reads = []
-        for _, opcode_address in pairs:
-            instruction_reads.append((opcode_address, aot.ITEM_AOT_READ_SIZE, ram.MAIN_RAM))
+        for target in targets:
+            instruction_reads.append((target.address, target.item_offset + aot.ITEM_BYTES_SIZE, ram.MAIN_RAM))
 
         try:
             instruction_results = await bizhawk.read(ctx.bizhawk_ctx, instruction_reads)
         except bizhawk.RequestFailedError:
             return
 
-        for (location, opcode_address), instruction in zip(pairs, instruction_results):
-            vanilla_bytes = aot.item_bytes(location.vanilla_native_id, location.vanilla_amount)
+        for target, instruction in zip(targets, instruction_results):
+            vanilla_bytes = aot.item_bytes(target.location.vanilla_native_id, target.location.vanilla_amount)
 
-            if instruction[0] != aot.ITEM_AOT_OPCODE:
+            if instruction[0] != target.opcode:
                 continue
 
-            if instruction[1] != location.aot_id:
+            if instruction[1] != target.location.aot_id:
                 continue
 
-            if instruction[aot.ITEM_TYPE_OFFSET:] != vanilla_bytes:
+            if instruction[target.item_offset:] != vanilla_bytes:
                 continue
 
-            item_address = opcode_address + aot.ITEM_TYPE_OFFSET
+            item_address = target.address + target.item_offset
 
             write_list = [
                 (item_address, aot.PLACEHOLDER_ITEM_BYTES, ram.MAIN_RAM)
             ]
 
             guard_list = [
-                (opcode_address, instruction[:2], ram.MAIN_RAM),
+                (target.address, instruction[:2], ram.MAIN_RAM),
                 (item_address, vanilla_bytes, ram.MAIN_RAM)
             ]
 
