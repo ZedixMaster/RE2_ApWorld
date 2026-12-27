@@ -37,6 +37,10 @@ def create_all_items(world: RE2World) -> None:
     ]
 
     number_of_items = len(itempool)
+    needed_filler_count = len(world.multiworld.get_unfilled_locations(world.player)) - number_of_items
+
+    for _ in range(needed_filler_count):
+        itempool.append(world.create_filler())
 
     world.multiworld.itempool += itempool
 
