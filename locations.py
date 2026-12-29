@@ -166,8 +166,8 @@ LOCATION_TABLE = {
     "Sewer B1 - Control Room 2: Northwest Cupboard": LocationData(1093, 173, 3, 0x03, 16, 0x14, 30),
     "Sewer B1 - Control Room 2: Cabinet Near Elevator": LocationData(1094, 52, 3, 0x03, 14, 0x23, 1),
     "Sewer B1 - Control Room 2: Next To Typewriter": LocationData(1095, 51, 3, 0x03, 3, 0x1E, 2),
-    "Sewer B1 - Warehouse 2: Back Shelves": LocationData(1096, 175, 3, 0x03, 19, 0x15, 7),
-    "Sewer B1 - Warehouse 2: Front Shelves": LocationData(1097, 176, 3, 0x03, 20, 0x16, 8),
+    "Sewer B2 - Warehouse 2: Back Shelves": LocationData(1096, 175, 3, 0x03, 19, 0x15, 7),
+    "Sewer B2 - Warehouse 2: Front Shelves": LocationData(1097, 176, 3, 0x03, 20, 0x16, 8),
 
     "Sewer B2 - Sewer Passage 1: Alcove Bodies 1": LocationData(1098, 190, 3, 0x05, 6, 0x49, 1),
     "Sewer B2 - Sewer Passage 1: Alcove Bodies 2": LocationData(1099, 191, 3, 0x05, 7, 0x15, 7),
