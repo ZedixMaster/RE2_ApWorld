@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import NamedTuple, TYPE_CHECKING
 
-from BaseClasses import ItemClassification, Location
+from BaseClasses import ItemClassification, Location, LocationProgressType
 
 from . import items, regions
 
@@ -158,7 +158,7 @@ LOCATION_TABLE = {
 
     "R.P.D. B1 - Autopsy Room: Farside Cabinets": LocationData(1089, 50, 1, 0x15, 3, 0x34, 1),
 
-    "R.P.D. 3F - Cog Room: Cog Puzzle Knight Plug": LocationData(1090, 55, 0, 0x11, 2, 0x3D, 1),
+    "R.P.D. 3F - Cog Room: Cog & Crank Puzzle": LocationData(1090, 55, 0, 0x11, 2, 0x3D, 1),
 
     "Sewer B1 - Sewer North Passage: Near Walkway Door 1": LocationData(1091, 164, 3, 0x02, 3, 0x28, 1),
     "Sewer B1 - Sewer North Passage: Near Walkway Door 2": LocationData(1092, 165, 3, 0x02, 4, 0x28, 1),
@@ -235,6 +235,11 @@ LOCATION_TABLE = {
 LOCATION_NAME_TO_ID = { name: data.ap_id for name, data in LOCATION_TABLE.items() }
 
 
+EXCLUDED_LOCATIONS = {
+    "Sewage Disposal - Construction Storage: Floor next to Elevator"
+}
+
+
 class RE2Location(Location):
     game = "Resident Evil 2"
 
@@ -256,6 +261,9 @@ def create_regular_locations(world: RE2World) -> None:
     for region_name, region_locations in locations_by_region.items():
         world_region = world.get_region(region_name)
         world_region.add_locations(region_locations, RE2Location)
+
+    for location_name in EXCLUDED_LOCATIONS:
+        world.get_location(location_name).progress_type = LocationProgressType.EXCLUDED
 
 
 def create_events(world: RE2World) -> None:

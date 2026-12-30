@@ -133,8 +133,6 @@ CONNECTIONS = [
     ConnectionData("Cargo Room", "Gate Platform")
 ]
 
-#EVENTS
-
 
 def region_for_location(location_name: str, location_data: locations.LocationData) -> str:
     if location_name in LOCATION_REGION_OVERRIDES:
