@@ -4,7 +4,7 @@ from typing import NamedTuple, TYPE_CHECKING
 
 from BaseClasses import ItemClassification, Location
 
-from . import items
+from . import items, regions
 
 if TYPE_CHECKING:
     from .world import RE2World
@@ -245,13 +245,22 @@ def create_all_locations(world: RE2World) -> None:
 
 
 def create_regular_locations(world: RE2World) -> None:
-    city = world.get_region("City")
-    city.add_locations(LOCATION_NAME_TO_ID, RE2Location)
+    locations_by_region: dict[str, dict[str, int]] = {}
+
+    for name, data in LOCATION_TABLE.items():
+        region = regions.region_for_location(name, data)
+
+        region_data = locations_by_region.setdefault(region, {})
+        region_data[name] = data.ap_id
+
+    for region_name, region_locations in locations_by_region.items():
+        world_region = world.get_region(region_name)
+        world_region.add_locations(region_locations, RE2Location)
 
 
 def create_events(world: RE2World) -> None:
-    city = world.get_region("City")
-    city.add_event("Leon A Ending", "Victory", location_type=RE2Location, item_type=items.RE2Item)
+    gate_platform = world.get_region("Gate Platform")
+    gate_platform.add_event("Leon A Ending", "Victory", location_type=RE2Location, item_type=items.RE2Item)
 
 
 def locations_in_room(stage: int, room: int) -> list[LocationData]:
