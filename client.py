@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from typing import NamedTuple, TYPE_CHECKING
+from NetUtils import ClientStatus
 
 from worlds import _bizhawk as bizhawk
 from worlds._bizhawk.client import BizHawkClient
@@ -89,11 +90,12 @@ class RE2Client(BizHawkClient):
             (ram.RECEIVED_COUNT_ADDRESS, ram.RECEIVED_COUNT_SIZE, ram.MAIN_RAM),
             (ram.ITEM_BOX_ADDRESS, ram.ITEM_BOX_SIZE, ram.MAIN_RAM),
             (ram.STAGE_ADDRESS, 1, ram.MAIN_RAM),
-            (ram.ROOM_ADDRESS, 1, ram.MAIN_RAM)
+            (ram.ROOM_ADDRESS, 1, ram.MAIN_RAM),
+            (ram.GOAL_FLAG_ADDRESS, 1, ram.MAIN_RAM)
         ]
 
         try:
-            lighter, difficulty, scenario, pickup_flags, received_count_bytes, item_box, stage, room = await bizhawk.read(ctx.bizhawk_ctx, ram_ranges)
+            lighter, difficulty, scenario, pickup_flags, received_count_bytes, item_box, stage, room, goal = await bizhawk.read(ctx.bizhawk_ctx, ram_ranges)
         except bizhawk.RequestFailedError:
             return
 
@@ -114,6 +116,9 @@ class RE2Client(BizHawkClient):
         # Send checks and deliver items when check is performed
         await self.send_new_checks(ctx, pickup_flags)
         await self.deliver_next_item(ctx, received_count_bytes, item_box)
+
+        # Check if player reached goal (LEON A ONLY RN)
+        await self.check_goal(ctx, goal, stage[0], room[0])
 
     async def deliver_next_item(self, ctx: BizHawkClientContext, received_count_bytes: bytes, item_box: bytes) -> None:
         received_count = int.from_bytes(received_count_bytes, "little")
@@ -202,3 +207,10 @@ class RE2Client(BizHawkClient):
                 await bizhawk.guarded_write(ctx.bizhawk_ctx, write_list, guard_list)
             except bizhawk.RequestFailedError:
                 return
+
+    async def check_goal(self, ctx: BizHawkClientContext, goal_flag: bytes, stage: int, room: int) -> None:
+        goal_reached = not ctx.finished_game and (goal_flag[0] & ram.GOAL_FLAG_MASK) != 0 and stage == ram.GOAL_STAGE and room == ram.GOAL_ROOM
+
+        if goal_reached:
+            await ctx.send_msgs([{"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}])
+            ctx.finished_game = True

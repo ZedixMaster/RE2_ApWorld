@@ -45,3 +45,10 @@ STAGE_ADDRESS = 0x0D481C
 ROOM_ADDRESS = 0x0D481E
 AOT_POINTER_TABLE_ADDRESS = 0x0CE558
 AOT_POINTER_SIZE = 4
+
+# --- Goal Information --------------------------------------------------------
+
+GOAL_FLAG_ADDRESS = 0x0CFB75
+GOAL_FLAG_MASK = 0x02
+GOAL_STAGE = 6
+GOAL_ROOM = 0x00
