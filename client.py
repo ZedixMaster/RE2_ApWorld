@@ -1,12 +1,12 @@
 from __future__ import annotations
 
-from typing import NamedTuple, TYPE_CHECKING
 from NetUtils import ClientStatus
+from typing import TYPE_CHECKING, NamedTuple
 
 from worlds import _bizhawk as bizhawk
 from worlds._bizhawk.client import BizHawkClient
 
-from . import memory_map as ram, flags, locations, items, aot
+from . import memory_map as ram, flags, locations, items, aot, doors
 
 if TYPE_CHECKING:
     from worlds._bizhawk.context import BizHawkClientContext
@@ -91,11 +91,13 @@ class RE2Client(BizHawkClient):
             (ram.ITEM_BOX_ADDRESS, ram.ITEM_BOX_SIZE, ram.MAIN_RAM),
             (ram.STAGE_ADDRESS, 1, ram.MAIN_RAM),
             (ram.ROOM_ADDRESS, 1, ram.MAIN_RAM),
-            (ram.GOAL_FLAG_ADDRESS, 1, ram.MAIN_RAM)
+            (ram.GOAL_FLAG_ADDRESS, 1, ram.MAIN_RAM),
+            (ram.TURNTABLE_DOWN_ADDRESS, 1, ram.MAIN_RAM),
+            (ram.TURNTABLE_BOSS_BEATEN_ADDRESS, 1, ram.MAIN_RAM)
         ]
 
         try:
-            lighter, difficulty, scenario, pickup_flags, received_count_bytes, item_box, stage, room, goal = await bizhawk.read(ctx.bizhawk_ctx, ram_ranges)
+            lighter, difficulty, scenario, pickup_flags, received_count_bytes, item_box, stage, room, goal, turntable_down, turntable_boss_beaten = await bizhawk.read(ctx.bizhawk_ctx, ram_ranges)
         except bizhawk.RequestFailedError:
             return
 
@@ -109,6 +111,12 @@ class RE2Client(BizHawkClient):
         
         if scenario[0] & ram.CLAIRE_OR_B_MASK:
             return
+
+        # Rewrite Doors for turntable to go factory -> lab, and vice versa
+        await doors.rewrite_turntable_doors(ctx, stage[0], room[0], turntable_boss_beaten)
+
+        # Ensure turntable has a return route
+        await self.keep_turntable_two_way(ctx, stage[0], room[0], turntable_down, turntable_boss_beaten)
 
         # Replace vanilla items with the randomized pickup
         await self.rewrite_vanilla_pickups(ctx, stage[0], room[0])
@@ -214,3 +222,35 @@ class RE2Client(BizHawkClient):
         if goal_reached:
             await ctx.send_msgs([{"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}])
             ctx.finished_game = True
+
+    async def keep_turntable_two_way(self, ctx: BizHawkClientContext, stage: int, room: int, turntable_down_byte: bytes, turntable_boss_flag_byte: bytes) -> None:
+        if (turntable_boss_flag_byte[0] & ram.TURNTABLE_BOSS_BEATEN_MASK) == 0 or ((stage, room) not in [ram.FACTORY_TURNTABLE_YARD, ram.LAB_ELEVATOR_AREA]):
+            return
+
+        should_be_down = (stage, room) == ram.FACTORY_TURNTABLE_YARD
+        is_down = (turntable_down_byte[0] & ram.TURNTABLE_DOWN_MASK) != 0
+
+        # If turntable is in correct position, do nothing
+        if is_down == should_be_down:
+            return
+
+        if should_be_down:
+            new_turntable_value = turntable_down_byte[0] | ram.TURNTABLE_DOWN_MASK
+        else:
+            new_turntable_value = turntable_down_byte[0] & ~ram.TURNTABLE_DOWN_MASK & 0xFF
+
+        # Initiate guarded write if stage and room check out and if turntable is in the same position
+        write_list = [
+            (ram.TURNTABLE_DOWN_ADDRESS, bytes([new_turntable_value]), ram.MAIN_RAM)
+        ]
+
+        guard_list = [
+            (ram.TURNTABLE_DOWN_ADDRESS, turntable_down_byte, ram.MAIN_RAM),
+            (ram.STAGE_ADDRESS, bytes([stage]), ram.MAIN_RAM),
+            (ram.ROOM_ADDRESS, bytes([room]), ram.MAIN_RAM)
+        ]
+
+        try:
+            await bizhawk.guarded_write(ctx.bizhawk_ctx, write_list, guard_list)
+        except bizhawk.RequestFailedError:
+            return
