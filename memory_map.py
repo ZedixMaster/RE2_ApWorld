@@ -39,6 +39,13 @@ ITEM_BOX_SLOT_COUNT = 64
 ITEM_BOX_SLOT_SIZE = 4
 ITEM_BOX_SIZE = ITEM_BOX_SLOT_SIZE * ITEM_BOX_SLOT_COUNT
 
+# --- Inventory --------------------------------------------------------------
+
+INVENTORY_ADDRESS = 0x0D4A3C
+INVENTORY_SLOT_COUNT = 8
+INVENTORY_SLOT_SIZE = 4
+INVENTORY_SIZE = INVENTORY_SLOT_SIZE * INVENTORY_SLOT_COUNT
+
 # --- Room Information -------------------------------------------------------
 
 STAGE_ADDRESS = 0x0D481C
@@ -46,12 +53,16 @@ ROOM_ADDRESS = 0x0D481E
 AOT_POINTER_TABLE_ADDRESS = 0x0CE558
 AOT_POINTER_SIZE = 4
 
-# --- Goal Information --------------------------------------------------------
+# --- Status Flag Information --------------------------------------------------------
 
-GOAL_FLAG_ADDRESS = 0x0CFB75
+STATUS_FLAG_ADDRESS = 0x0CFB75
+
 GOAL_FLAG_MASK = 0x02
 GOAL_STAGE = 6
 GOAL_ROOM = 0x00
+
+MENU_FLAG_ADDRESS = 0x0CFB75
+MENU_OPEN_MASK = 0x40
 
 # --- Turntable Return Route --------------------------------------------------
 

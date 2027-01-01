@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-from NetUtils import ClientStatus
+import logging
+
+from NetUtils import ClientStatus, NetworkItem
 from typing import TYPE_CHECKING, NamedTuple
 
 from worlds import _bizhawk as bizhawk
@@ -10,6 +12,8 @@ from . import memory_map as ram, flags, locations, items, aot, doors
 
 if TYPE_CHECKING:
     from worlds._bizhawk.context import BizHawkClientContext
+
+logger = logging.getLogger("Client")
 
 
 def find_empty_box_slot(item_box_bytes: bytes) -> int | None:
@@ -22,6 +26,26 @@ def find_empty_box_slot(item_box_bytes: bytes) -> int | None:
             return slot_index
 
     return None
+
+
+def find_inventory_slot(inventory_bytes: bytes, native_id: int, amount: int) -> int | None:
+    first_empty_slot = None
+
+    for slot_index in range(ram.INVENTORY_SLOT_COUNT):
+        start = slot_index * ram.INVENTORY_SLOT_SIZE
+        end = start + ram.INVENTORY_SLOT_SIZE
+
+        slot_record = inventory_bytes[start:end]
+        if (slot_record[0] == native_id and slot_record[1] + amount <= items.STACK_LIMITS.get(native_id, 0)):
+            return slot_index
+        elif slot_record == bytes(ram.INVENTORY_SLOT_SIZE) and first_empty_slot is None:
+            first_empty_slot = slot_index
+
+    return first_empty_slot
+
+
+def goes_to_inventory(item: NetworkItem, slot: int) -> bool:
+    return item.location == -2 or (item.location >= 0 and item.player == slot)
 
 
 class RewriteTarget(NamedTuple):
@@ -54,7 +78,7 @@ def build_rewrite_targets(location_list: list[locations.LocationData], pointer_r
 
 
 def is_vanilla(target: RewriteTarget, instruction: bytes) -> bool:
-    return instruction[0] == target.opcode and instruction[1] == target.location.aot_id and instruction[target.item_offset:] == target.vanilla_bytes
+    return instruction[0] == target.opcode and instruction[1] == target.location.aot_id and instruction[target.item_offset:target.item_offset + aot.ITEM_TYPE_SIZE] == target.vanilla_bytes[:aot.ITEM_TYPE_SIZE]
 
 
 class RE2Client(BizHawkClient):
@@ -89,15 +113,16 @@ class RE2Client(BizHawkClient):
             (ram.PICKUP_FLAGS_ADDRESS, ram.PICKUP_FLAGS_SIZE, ram.MAIN_RAM),
             (ram.RECEIVED_COUNT_ADDRESS, ram.RECEIVED_COUNT_SIZE, ram.MAIN_RAM),
             (ram.ITEM_BOX_ADDRESS, ram.ITEM_BOX_SIZE, ram.MAIN_RAM),
+            (ram.INVENTORY_ADDRESS, ram.INVENTORY_SIZE, ram.MAIN_RAM),
             (ram.STAGE_ADDRESS, 1, ram.MAIN_RAM),
             (ram.ROOM_ADDRESS, 1, ram.MAIN_RAM),
-            (ram.GOAL_FLAG_ADDRESS, 1, ram.MAIN_RAM),
+            (ram.STATUS_FLAG_ADDRESS, 1, ram.MAIN_RAM),
             (ram.TURNTABLE_DOWN_ADDRESS, 1, ram.MAIN_RAM),
             (ram.TURNTABLE_BOSS_BEATEN_ADDRESS, 1, ram.MAIN_RAM)
         ]
 
         try:
-            lighter, difficulty, scenario, pickup_flags, received_count_bytes, item_box, stage, room, goal, turntable_down, turntable_boss_beaten = await bizhawk.read(ctx.bizhawk_ctx, ram_ranges)
+            lighter, difficulty, scenario, pickup_flags, received_count_bytes, item_box, inventory, stage, room, status_flags, turntable_down, turntable_boss_beaten = await bizhawk.read(ctx.bizhawk_ctx, ram_ranges)
         except bizhawk.RequestFailedError:
             return
 
@@ -123,39 +148,60 @@ class RE2Client(BizHawkClient):
 
         # Send checks and deliver items when check is performed
         await self.send_new_checks(ctx, pickup_flags)
-        await self.deliver_next_item(ctx, received_count_bytes, item_box)
+        await self.deliver_next_item(ctx, received_count_bytes, status_flags, item_box, inventory)
 
         # Check if player reached goal (LEON A ONLY RN)
-        await self.check_goal(ctx, goal, stage[0], room[0])
+        await self.check_goal(ctx, status_flags, stage[0], room[0])
 
-    async def deliver_next_item(self, ctx: BizHawkClientContext, received_count_bytes: bytes, item_box: bytes) -> None:
+    async def deliver_next_item(self, ctx: BizHawkClientContext, received_count_bytes: bytes, status_flags: bytes, item_box: bytes, inventory: bytes) -> None:
         received_count = int.from_bytes(received_count_bytes, "little")
 
         if received_count >= len(ctx.items_received):
             return
 
-        next_item_id = ctx.items_received[received_count].item
-        item_data = items.ITEM_ID_TO_DATA[next_item_id]
+        write_list = []
+        guard_list = []
 
-        slot_index = find_empty_box_slot(item_box)
-        if slot_index is None:
-            return
+        next_item = ctx.items_received[received_count]
+        item_data = items.ITEM_ID_TO_DATA[next_item.item]
 
-        slot_address = ram.ITEM_BOX_ADDRESS + slot_index * ram.ITEM_BOX_SLOT_SIZE
+        if goes_to_inventory(next_item, ctx.slot) and (slot_index := find_inventory_slot(inventory, item_data.native_id, item_data.amount)) is not None:
+            # If menu is open, deliver item on next tick.  Only deliver if menu is closed
+            if (status_flags[0] & ram.MENU_OPEN_MASK) != 0:
+                return
+            
+            logger.info(f"{ctx.item_names.lookup_in_game(next_item.item)} -> inventory")
+
+            current_record = inventory[slot_index * ram.INVENTORY_SLOT_SIZE:slot_index * ram.INVENTORY_SLOT_SIZE + ram.INVENTORY_SLOT_SIZE]
+            slot_address = ram.INVENTORY_ADDRESS + slot_index * ram.INVENTORY_SLOT_SIZE
+
+            if current_record == bytes(ram.INVENTORY_SLOT_SIZE):
+                new_record = [item_data.native_id, item_data.amount, 0, 0]
+            else:
+                new_record = bytes([item_data.native_id, current_record[1] + item_data.amount]) + current_record[2:]
+
+            guard = current_record
+            guard_list.append((ram.MENU_FLAG_ADDRESS, status_flags, ram.MAIN_RAM))
+        else:
+            slot_index = find_empty_box_slot(item_box)
+            if slot_index is None:
+                return
+
+            logger.info(f"{ctx.item_names.lookup_in_game(next_item.item)} -> item box")
+
+            slot_address = ram.ITEM_BOX_ADDRESS + slot_index * ram.ITEM_BOX_SLOT_SIZE
+            new_record = [item_data.native_id, item_data.amount, 0, 0]
+            guard = bytes(ram.ITEM_BOX_SLOT_SIZE)
+
         new_count_bytes = (received_count + 1).to_bytes(ram.RECEIVED_COUNT_SIZE, "little")
 
-        write_list = [
-            (slot_address, [item_data.native_id, item_data.amount, 0, 0], ram.MAIN_RAM),
-            (ram.RECEIVED_COUNT_ADDRESS, new_count_bytes, ram.MAIN_RAM)
-        ]
+        write_list.append((slot_address, new_record, ram.MAIN_RAM))
+        write_list.append((ram.RECEIVED_COUNT_ADDRESS, new_count_bytes, ram.MAIN_RAM))
 
-        guard_list = [
-            (ram.RECEIVED_COUNT_ADDRESS, received_count_bytes, ram.MAIN_RAM),
-            (slot_address, bytes(ram.ITEM_BOX_SLOT_SIZE), ram.MAIN_RAM)
-        ]
+        guard_list.append((ram.RECEIVED_COUNT_ADDRESS, received_count_bytes, ram.MAIN_RAM))
+        guard_list.append((slot_address, guard, ram.MAIN_RAM))
 
         try:
-            # Write only if the counter is the same and the item box slot is still empty
             await bizhawk.guarded_write(ctx.bizhawk_ctx, write_list, guard_list)
         except bizhawk.RequestFailedError:
             return
@@ -207,7 +253,7 @@ class RE2Client(BizHawkClient):
 
             guard_list = [
                 (target.address, instruction[:2], ram.MAIN_RAM),
-                (target.item_address, target.vanilla_bytes, ram.MAIN_RAM)
+                (target.item_address, instruction[target.item_offset:], ram.MAIN_RAM)
             ]
 
             try:
@@ -216,8 +262,8 @@ class RE2Client(BizHawkClient):
             except bizhawk.RequestFailedError:
                 return
 
-    async def check_goal(self, ctx: BizHawkClientContext, goal_flag: bytes, stage: int, room: int) -> None:
-        goal_reached = not ctx.finished_game and (goal_flag[0] & ram.GOAL_FLAG_MASK) != 0 and stage == ram.GOAL_STAGE and room == ram.GOAL_ROOM
+    async def check_goal(self, ctx: BizHawkClientContext, status_flags: bytes, stage: int, room: int) -> None:
+        goal_reached = not ctx.finished_game and (status_flags[0] & ram.GOAL_FLAG_MASK) != 0 and stage == ram.GOAL_STAGE and room == ram.GOAL_ROOM
 
         if goal_reached:
             await ctx.send_msgs([{"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}])
